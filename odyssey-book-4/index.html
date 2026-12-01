@@ -56,7 +56,16 @@ svg.i{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.9;stroke
 .tag::before{content:"";position:absolute;left:50%;top:-5px;margin-left:-5px;border:5px solid transparent;border-top:0;border-bottom-color:rgba(0,0,0,.78)}
 .tagicon{position:absolute;left:12px;bottom:12px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.78);display:grid;place-items:center}
 .tagicon svg{width:15px;height:15px;stroke:#fff;fill:#fff;stroke-width:0}
-.acts{display:flex;align-items:center;gap:14px;padding:10px 12px 6px}
+.count{position:absolute;right:12px;top:12px;background:rgba(18,18,18,.7);color:#fff;font:600 12px/1 Inter;padding:6px 9px;border-radius:12px}
+.s2{display:none}
+:root.show2 .s1{display:none}
+:root.show2 .s2{display:block}
+.cdots{position:absolute;left:50%;top:9px;transform:translateX(-50%);display:flex;gap:4px}
+.cdots i{width:6px;height:6px;border-radius:50%;background:#c7c7c7}
+.cdots i:first-child{background:var(--blue)}
+:root.show2 .cdots i:first-child{background:#c7c7c7}
+:root.show2 .cdots i:last-child{background:var(--blue)}
+.acts{position:relative;display:flex;align-items:center;gap:14px;padding:24px 12px 6px}
 .acts b{font-weight:600;font-size:14px;margin-left:-8px}
 .acts .save{margin-left:auto}
 .liked{fill:var(--red)!important;stroke:var(--red)!important}
@@ -107,9 +116,9 @@ svg.i{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.9;stroke
 
   <div class="stories" aria-hidden="true">
     <div class="story"><div class="ring you"><div class="face" style="background-size:700%;background-position:8% 36%"><span class="plus">+</span></div></div><span>Your story</span></div>
+    <div class="story"><div class="ring"><div class="face" style="background-image:url(odysseus-hotdog.jpg);background-size:550%;background-position:42% 25%"></div></div><span>odysseus.irl</span></div>
     <div class="story"><div class="ring"><div class="face" style="background-size:800%;background-position:42% 20%"></div></div><span>menelaus.atreides</span></div>
     <div class="story"><div class="ring"><div class="face" style="background-size:800%;background-position:54% 32%"></div></div><span>proteus.oldmanofthesea</span></div>
-    <div class="story"><div class="ring"><div class="face" style="background-size:600%;background-position:88% 22%"></div></div><span>the.actual.seals</span></div>
     <div class="story"><div class="ring seen"><div class="face" style="background-size:800%;background-position:74% 44%"></div></div><span>pisistratus.of.pylos</span></div>
   </div>
 
@@ -123,8 +132,16 @@ svg.i{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.9;stroke
       <svg class="i more" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4" fill="#0c1014"/><circle cx="12" cy="12" r="1.4" fill="#0c1014"/><circle cx="19" cy="12" r="1.4" fill="#0c1014"/></svg>
     </div>
 
-    <div class="pic">
+    <div class="pic s1">
+      <img src="odysseus-hotdog.jpg" alt="Odysseus in bronze armor sits on a tiny island with one palm tree, holding a hotdog and throwing a peace sign, with a speech bubble saying wsp, while a seal side-eyes him.">
+      <span class="count">1/2</span>
+      <span class="tag" style="left:44%;top:37%">odysseus.irl</span>
+      <span class="tag" style="left:81%;top:73%">random.seal</span>
+      <span class="tagicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg></span>
+    </div>
+    <div class="pic s2">
       <img src="proteus-vase.jpg" alt="Red-figure vase painting: Menelaus and three men in sealskins wrestle Proteus as he turns into a lion, a snake, a boar, water and a tree, with seals on the rocks behind.">
+      <span class="count">2/2</span>
       <span class="tag" style="left:42%;top:30%">menelaus.atreides</span>
       <span class="tag" style="left:57%;top:46%">proteus.oldmanofthesea</span>
       <span class="tag" style="left:82%;top:31%">the.actual.seals</span>
@@ -133,10 +150,11 @@ svg.i{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.9;stroke
     </div>
 
     <div class="acts">
-      <svg class="i liked" viewBox="0 0 24 24"><path d="M12 20.3s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.1a4.4 4.4 0 0 1 8 2.6c0 5.7-8 10.6-8 10.6z"/></svg><b>1,186</b>
-      <svg class="i" viewBox="0 0 24 24"><path d="M20.7 12a8.7 8.7 0 0 1-12.9 7.6L3.3 21l1.4-4.4A8.7 8.7 0 1 1 20.7 12z"/></svg><b>312</b>
-      <svg class="i" viewBox="0 0 24 24"><path d="M17 3l3 3-3 3"/><path d="M4 11V9a3 3 0 0 1 3-3h13"/><path d="M7 21l-3-3 3-3"/><path d="M20 13v2a3 3 0 0 1-3 3H4"/></svg><b>48</b>
-      <svg class="i" viewBox="0 0 24 24"><path d="M21.5 3 2.8 10.2l7.3 3.1 3.1 7.3z"/><path d="M10.1 13.3 21.5 3"/></svg><b>97</b>
+      <svg class="i liked" viewBox="0 0 24 24"><path d="M12 20.3s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.1a4.4 4.4 0 0 1 8 2.6c0 5.7-8 10.6-8 10.6z"/></svg><b>21.4K</b>
+      <svg class="i" viewBox="0 0 24 24"><path d="M20.7 12a8.7 8.7 0 0 1-12.9 7.6L3.3 21l1.4-4.4A8.7 8.7 0 1 1 20.7 12z"/></svg><b>4,016</b>
+      <svg class="i" viewBox="0 0 24 24"><path d="M17 3l3 3-3 3"/><path d="M4 11V9a3 3 0 0 1 3-3h13"/><path d="M7 21l-3-3 3-3"/><path d="M20 13v2a3 3 0 0 1-3 3H4"/></svg><b>2,390</b>
+      <svg class="i" viewBox="0 0 24 24"><path d="M21.5 3 2.8 10.2l7.3 3.1 3.1 7.3z"/><path d="M10.1 13.3 21.5 3"/></svg><b>8,812</b>
+      <span class="cdots" aria-hidden="true"><i></i><i></i></span>
       <svg class="i save" viewBox="0 0 24 24"><path d="M19.5 21 12 15.3 4.5 21V3h15z"/></svg>
     </div>
 
@@ -146,18 +164,20 @@ svg.i{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.9;stroke
     </div>
 
     <div class="cap">
-      <p><span class="b">telemachus.on.tour</span> Pulled up to Sparta in the middle of a double wedding and King Menelaus said hospitality is NOT optional, then served us the king's own cut of beef 🍖 Helen clocked me in 0.2 seconds: “you're literally Odysseus 2.0.” Storytime hit different. Dad snuck into Troy in beggar cosplay 🥷 and inside the Trojan Horse he had to keep the whole squad quiet while Helen did impressions of their wives' voices 💀</p>
+      <p><span class="b">telemachus.on.tour</span> POV: your dad has been missing for 20 years and he's just been chillin on an island 🌭 swipe for the lore ➡️</p>
+      <p>Pulled up to Sparta in the middle of a double wedding and King Menelaus said hospitality is NOT optional, then served us the king's own cut of beef 🍖 Helen clocked me in 0.2 seconds: “you're literally Odysseus 2.0.” Storytime hit different. Dad snuck into Troy in beggar cosplay 🥷 and inside the Trojan Horse he had to keep the whole squad quiet while Helen did impressions of their wives' voices 💀</p>
       <p>Then Menelaus told how he had to SEAL the deal 🦭 Stuck on an island off Egypt, he hid in stinky sealskins and put Proteus in a headlock while he went lion → snake → boar → fountain → tree. Bro was going through a phase. The tea ☕ Ajax flexed that he beat the gods and Poseidon's trident ratio'd him into the sea 🔱 and MY DAD IS ALIVE, just marooned with no crew 🏝️</p>
       <p>Meanwhile the suitors back home are plotting to ambush my ship on the way back… the haters are tracking my location fr 😤</p>
       <p><a>#Book4</a> <a>#SealTheDeal</a> <a>#ProteusWasGoingThroughAPhase</a> <a>#DadIsAlive</a> <a>#SpartaCular</a></p>
       <p>📸 made by ______________ &amp; ______________</p>
     </div>
 
-    <div class="allc">View all 312 comments</div>
+    <div class="allc">View all 4,016 comments</div>
     <div class="cmt"><p><span class="b">pisistratus.of.pylos</span> best road trip ever. the king's OWN steak?? we ate 🍖</p><svg class="i" viewBox="0 0 24 24"><path d="M12 20.3s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.1a4.4 4.4 0 0 1 8 2.6c0 5.7-8 10.6-8 10.6z"/></svg></div>
     <div class="cmt"><p><span class="b">menelaus.atreides</span> seven years stuck in Egypt taught me one thing: ALWAYS sacrifice before you sail 😤</p><svg class="i" viewBox="0 0 24 24"><path d="M12 20.3s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.1a4.4 4.4 0 0 1 8 2.6c0 5.7-8 10.6-8 10.6z"/></svg></div>
+    <div class="cmt"><p><span class="b">odysseus.irl</span> wsp son 🌭 tell ur mom i said hi</p><svg class="i" viewBox="0 0 24 24"><path d="M12 20.3s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.1a4.4 4.4 0 0 1 8 2.6c0 5.7-8 10.6-8 10.6z"/></svg></div>
     <div class="cmt"><p><span class="b">antinous</span> safe travels bro 🙂 see you at sea</p><svg class="i" viewBox="0 0 24 24"><path d="M12 20.3s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.1a4.4 4.4 0 0 1 8 2.6c0 5.7-8 10.6-8 10.6z"/></svg></div>
-    <div class="cmt"><p><span class="b">telemachus.on.tour</span> <a>@antinous</a> why does this feel like a threat</p><svg class="i" viewBox="0 0 24 24"><path d="M12 20.3s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.1a4.4 4.4 0 0 1 8 2.6c0 5.7-8 10.6-8 10.6z"/></svg></div>
+    <div class="cmt"><p><span class="b">telemachus.on.tour</span> <a>@odysseus.irl</a> BRO WHERE ARE YOU 😭 also <a>@antinous</a> why does this feel like a threat</p><svg class="i" viewBox="0 0 24 24"><path d="M12 20.3s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.1a4.4 4.4 0 0 1 8 2.6c0 5.7-8 10.6-8 10.6z"/></svg></div>
 
     <div class="add" aria-hidden="true"><span class="face" style="background-size:700%;background-position:8% 36%"></span>Add a comment…<span class="em">❤️ 🙌 🔥</span></div>
     <div class="when">3,200 years ago · <b>See translation</b></div>
@@ -172,5 +192,6 @@ svg.i{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.9;stroke
   </nav>
   <div class="home-ind"><i></i></div>
 </main>
+<script>{if(location.hash==="#2")document.documentElement.classList.add("show2")}</script>
 </body>
 </html>
