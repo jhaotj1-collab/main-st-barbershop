@@ -6,189 +6,171 @@
 <title>Odyssey Book 4 Post</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a school social post, funny but it has to be correct
-   IDEA a feed post on an ancient-Greek photo app, framed like a red-figure vase
-   PICTURE the generated vase painting of Menelaus pinning Proteus, with people tags
-   COLOUR vase-black ground, terracotta, cream; Aegean blue only for hashtags/links
-   TYPE Cinzel (inscription lettering) + Inter (app UI)
-   LAYOUT laptop: post card left, receipts column right; phone: stacked, post first */
-:root{color-scheme:dark;--bg:#16110e;--glaze:#211915;--clay:#d9773a;--clay2:#b85a24;--cream:#f4e6cf;--ink:#14100d;--card:#fffdf9;--mute:#6f645b;--line:#e8ded2;--blue:#1d5f9e}
+/* VOICE occasion: a school social post that should pass for a real phone screenshot
+   IDEA the home feed of a photo app on an iPhone, one post from Telemachus
+   PICTURE the red-figure vase of Menelaus pinning Proteus, faces cropped from it for avatars
+   COLOUR app white, ink #0c1014, grey #737373, link navy #00376b, story-ring gradient, like red
+   TYPE Grand Hotel for the app wordmark + Inter as the system UI face
+   LAYOUT one 430px phone column centred on a light grey page; edge to edge on a phone */
+:root{color-scheme:light;--bg:#fff;--ink:#0c1014;--mute:#737373;--line:#dbdbdb;--link:#00376b;--blue:#0095f6;--red:#ff3040;--ring:linear-gradient(45deg,#feda75,#fa7e1e 30%,#d62976 60%,#962fbf 80%,#4f5bd5)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--cream);font:16px/1.5 Inter,"Liberation Sans",Arial,sans-serif;overflow-x:clip}
-.key{height:22px;background:
-  linear-gradient(var(--bg),var(--bg)) 0 0/100% 3px no-repeat,
-  linear-gradient(var(--bg),var(--bg)) 0 100%/100% 3px no-repeat,
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='22' viewBox='0 0 32 22'%3E%3Cpath d='M0 19H24V5H8V13H16V9' fill='none' stroke='%23d9773a' stroke-width='3'/%3E%3C/svg%3E") 0 0/32px 22px repeat-x}
-.wrap{max-width:1180px;margin:0 auto;padding:28px max(16px,4vw) 36px}
-.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;margin-bottom:24px}
-h1{font:900 clamp(34px,5vw,54px)/1.02 Cinzel,"Liberation Serif",serif;letter-spacing:-.01em;margin:0;color:var(--cream)}
-h1 span{display:block;font-weight:700;font-size:.42em;color:var(--clay);letter-spacing:.14em;margin-bottom:8px}
-.where{font:500 16px/1.45 Inter,sans-serif;color:#cdb9a0;max-width:34ch;margin:0 0 6px}
-.grid{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:28px;align-items:start}
-/* the post */
-.post{background:var(--card);color:var(--ink);border-radius:18px;overflow:hidden;border:6px solid var(--clay);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--clay2)}
-.bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
-.brand{font:700 22px/1 Cinzel,serif;letter-spacing:.01em}
-.brand b{color:var(--clay2)}
-.icons{display:flex;gap:16px}
-.icons svg,.act svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.who{display:flex;align-items:center;gap:10px;padding:10px 14px}
-.av{width:40px;height:40px;border-radius:50%;padding:2px;background:conic-gradient(var(--clay),#f2b13c,var(--clay2),var(--clay));flex:none}
-.av div{width:100%;height:100%;border-radius:50%;border:2px solid var(--card);background:#2a1d16;color:var(--clay);display:grid;place-items:center;font:900 15px Cinzel,serif}
-.name{font-weight:700;font-size:15px;line-height:1.2}
-.name i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--blue);vertical-align:-2px;margin-left:3px;position:relative}
-.name i::after{content:"";position:absolute;left:4px;top:2px;width:4px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.loc{font-size:13px;color:var(--mute)}
-.who .dots{margin-left:auto;font-weight:700;letter-spacing:2px}
+body{background:#efefef;color:var(--ink);font:15px/1.4 Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.screen{width:100%;max-width:430px;margin:0 auto;background:var(--bg);overflow:hidden}
+@media(min-width:500px){body{padding:24px 0}.screen{border-radius:28px;box-shadow:0 2px 24px rgba(0,0,0,.12)}}
+svg.i{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+/* status bar */
+.status{display:flex;justify-content:space-between;align-items:center;height:50px;padding:6px 26px 0 34px;font-weight:600;font-size:16px}
+.status .r{display:flex;gap:6px;align-items:center}
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;padding:2px 14px 6px 16px}
+.logo{font:400 34px/1 "Grand Hotel",cursive;display:flex;align-items:center;gap:4px;padding-top:4px}
+.logo svg{width:14px;height:14px;stroke-width:2.4}
+.top .r{display:flex;gap:20px;align-items:center}
+.dot{position:relative}
+.dot::after{content:"";position:absolute;right:-1px;top:-1px;width:8px;height:8px;border-radius:50%;background:var(--red);border:1.5px solid #fff}
+.badge{position:absolute;right:-7px;top:-6px;background:var(--red);color:#fff;font:700 11px/16px Inter;min-width:17px;height:17px;border-radius:9px;text-align:center;border:1.5px solid #fff}
+/* stories */
+.stories{display:flex;gap:12px;padding:6px 10px 10px;overflow:hidden;border-bottom:.5px solid var(--line)}
+.story{width:72px;flex:none;text-align:center;font-size:12px;color:var(--ink)}
+.story span{display:block;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ring{width:70px;height:70px;border-radius:50%;padding:2.5px;background:var(--ring);margin:0 auto}
+.ring.seen{background:var(--line);padding:1.5px}
+.face{width:100%;height:100%;border-radius:50%;border:3px solid #fff;background:#1b1410 url(proteus-vase.jpg) no-repeat;position:relative}
+.you{background:none;padding:0}
+.you .face{border:0}
+.plus{position:absolute;right:0;bottom:0;width:22px;height:22px;border-radius:50%;background:var(--blue);border:2.5px solid #fff;color:#fff;font:700 17px/16px Inter;text-align:center}
+/* post */
+.ph{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 12px}
+.ph .ring{width:40px;height:40px;padding:2px;margin:0}
+.ph .face{border-width:2px}
+.u{font-weight:600;font-size:14px;line-height:1.25;display:flex;align-items:center;gap:4px}
+.u svg{width:13px;height:13px}
+.sub{font-size:12px;color:var(--ink);line-height:1.3}
+.ph .more{margin-left:auto}
 .pic{position:relative;aspect-ratio:1;background:#111}
 .pic img{display:block;width:100%;height:100%;object-fit:cover}
-.tag{position:absolute;transform:translate(-50%,0);background:rgba(15,11,9,.86);color:#fff;font:600 13px/1 Inter,sans-serif;padding:7px 10px;border-radius:7px;white-space:nowrap}
-.tag::before{content:"";position:absolute;left:50%;top:-6px;margin-left:-6px;border:6px solid transparent;border-top:0;border-bottom-color:rgba(15,11,9,.86)}
-.count{position:absolute;right:12px;top:12px;background:rgba(15,11,9,.72);color:#fff;font:600 13px/1 Inter;padding:6px 10px;border-radius:20px}
-.act{display:flex;align-items:center;gap:16px;padding:12px 14px 6px}
-.act .save{margin-left:auto}
-.act .heart{fill:#e0393e;stroke:#e0393e}
-.likes{padding:0 14px;font-size:15px}
-.cap{padding:6px 14px 4px;font-size:15px;line-height:1.5}
-.cap b{font-weight:700}
-.tags{color:var(--blue);font-weight:500}
-.cmts{padding:6px 14px 4px;font-size:14.5px;line-height:1.45}
-.cmts p{margin:0 0 6px}
-.cmts .all{color:var(--mute)}
-.time{padding:4px 14px 16px;font-size:12px;color:var(--mute);letter-spacing:.02em}
-/* the receipts */
-.side{display:grid;gap:18px}
-.panel{background:var(--glaze);border:1px solid #3a2b22;border-radius:14px;padding:20px 22px}
-h2{font:700 22px/1.15 Cinzel,serif;color:var(--clay);margin:0 0 10px}
-.panel p{margin:0}
-.sum{font-size:18px;line-height:1.55;color:var(--cream)}
-.wc{margin-top:10px;font-size:13px;color:#b9a48c}
-ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:15.5px;line-height:1.45;color:#eadbc4}
-li::before{content:"";width:22px;height:22px;border-radius:50%;margin-top:1px;background:var(--clay) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.2 3.2L16 8' fill='none' stroke='%2316110e' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat}
-li b{color:var(--cream)}
-.cast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;font-size:15px;color:#eadbc4}
-.cast b{display:block;color:var(--cream);font-weight:600}
-.credit{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font:600 16px/1.6 Inter,sans-serif;color:var(--cream)}
-.credit span{flex:1 1 140px;border-bottom:2px solid var(--clay);min-height:28px}
-.quote{font:700 21px/1.35 Cinzel,serif;color:var(--cream);margin:0}
-.quote+p{margin-top:10px;font-size:14px;color:#b9a48c}
-.foot{margin-top:22px;font-size:13px;color:#a8937b}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.post{max-width:560px}}
-@media(max-width:480px){.tag{font-size:11.5px;padding:5px 7px}.cast{grid-template-columns:minmax(0,1fr)}.panel{padding:18px 16px}}
+.tag{position:absolute;transform:translateX(-50%);background:rgba(0,0,0,.78);color:#fff;font:600 12.5px/1 Inter;padding:7px 9px;border-radius:5px;white-space:nowrap}
+.tag::before{content:"";position:absolute;left:50%;top:-5px;margin-left:-5px;border:5px solid transparent;border-top:0;border-bottom-color:rgba(0,0,0,.78)}
+.tagicon{position:absolute;left:12px;bottom:12px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.78);display:grid;place-items:center}
+.tagicon svg{width:15px;height:15px;stroke:#fff;fill:#fff;stroke-width:0}
+.acts{display:flex;align-items:center;gap:14px;padding:10px 12px 6px}
+.acts b{font-weight:600;font-size:14px;margin-left:-8px}
+.acts .save{margin-left:auto}
+.liked{fill:var(--red)!important;stroke:var(--red)!important}
+.likes{display:flex;align-items:center;gap:8px;padding:2px 12px 4px;font-size:14px}
+.stack{display:flex}
+.stack .face{width:20px;height:20px;border:2px solid #fff;margin-right:-7px}
+.cap{padding:2px 12px 0;font-size:14px;line-height:1.42}
+.cap p{margin:0 0 9px}
+.cap a,.cmt a{color:var(--link);text-decoration:none}
+.b{font-weight:600}
+.allc{padding:2px 12px 6px;color:var(--mute);font-size:14px}
+.cmt{display:flex;gap:8px;align-items:flex-start;padding:2px 12px 6px;font-size:14px;line-height:1.38}
+.cmt p{margin:0;flex:1}
+.cmt svg{width:12px;height:12px;margin-top:4px;stroke:var(--mute);stroke-width:2}
+.add{display:flex;align-items:center;gap:10px;padding:6px 12px;color:var(--mute);font-size:14px}
+.add .face{width:26px;height:26px;border:0}
+.add .em{margin-left:auto;display:flex;gap:10px;font-size:14px}
+.when{padding:2px 12px 16px;color:var(--mute);font-size:12px}
+.when b{color:var(--ink);font-weight:600}
+/* tab bar */
+.tabs{display:flex;justify-content:space-around;align-items:center;height:50px;border-top:.5px solid var(--line)}
+.tabs svg{width:26px;height:26px}
+.tabs .me{width:28px;height:28px;border-radius:50%;padding:1.5px;border:1.5px solid var(--ink)}
+.tabs .me .face{border:0}
+.home-ind{height:30px;display:grid;place-items:center}
+.home-ind i{width:136px;height:5px;border-radius:3px;background:var(--ink)}
 </style>
 </head>
 <body>
-<div class="key"></div>
-<div class="wrap">
-  <header class="head">
-    <h1><span>THE ODYSSEY · BOOK 4</span>Sparta: The Sealskin Episode</h1>
-    <p class="where">Telemachus visits King Menelaus and Queen Helen for news of his father.</p>
-  </header>
+<main class="screen" aria-label="Phone screenshot of a social media post">
 
-  <div class="grid">
-    <article class="post" aria-label="Social media post">
-      <div class="bar">
-        <div class="brand">Odyss<b>e</b>gram</div>
-        <div class="icons" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/><path d="M10 13.5 21 4"/></svg>
-        </div>
-      </div>
-
-      <div class="who">
-        <div class="av"><div>T</div></div>
-        <div>
-          <div class="name">telemachus.on.tour<i></i></div>
-          <div class="loc">Palace of Menelaus, Sparta</div>
-        </div>
-        <div class="dots" aria-hidden="true">···</div>
-      </div>
-
-      <div class="pic">
-        <img src="proteus-vase.jpg" alt="Red-figure vase painting: Menelaus and three men in sealskins wrestle Proteus as he turns into a lion, a snake, a boar, water and a tree, with seals on the rocks behind.">
-        <span class="count">1/1</span>
-        <span class="tag" style="left:42%;top:30%">menelaus.atreides</span>
-        <span class="tag" style="left:57%;top:46%">proteus.oldmanofthesea</span>
-        <span class="tag" style="left:79%;top:74%">sealskin.squad</span>
-        <span class="tag" style="left:82%;top:31%">the.actual.seals</span>
-      </div>
-
-      <div class="act" aria-hidden="true">
-        <svg class="heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>
-        <svg viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.1-4.2A8.5 8.5 0 1 1 20.5 12z"/></svg>
-        <svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/><path d="M10 13.5 21 4"/></svg>
-        <svg class="save" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg>
-      </div>
-      <div class="likes">Liked by <b>helen.of.sparta</b> and <b>1,186 others</b></div>
-
-      <div class="cap">
-        <b>telemachus.on.tour</b> Pulled up to Sparta in the middle of a double wedding and King Menelaus said hospitality is NOT optional, then served us the king's own cut of beef 🍖 Helen clocked me in 0.2 seconds: “you're literally Odysseus 2.0.” Storytime hit different. Dad snuck into Troy in beggar cosplay 🥷 and inside the Trojan Horse he had to keep the whole squad quiet while Helen did impressions of their wives' voices 💀
-        <br><br>
-        Then Menelaus told how he had to <b>seal</b> the deal 🦭 Stuck on an island off Egypt, he hid in stinky sealskins and put Proteus in a headlock while he went lion → snake → boar → fountain → tree. Bro was going through a phase. The tea ☕ Ajax flexed that he beat the gods and Poseidon's trident ratio'd him into the sea 🔱 and MY DAD IS ALIVE, just marooned with no crew 🏝️
-        <br><br>
-        Meanwhile the suitors back home are plotting to ambush my ship on the way back… the haters are tracking my location fr 😤
-        <br><br>
-        <span class="tags">#Book4 #SealTheDeal #ProteusWasGoingThroughAPhase #DadIsAlive #SpartaCular</span>
-      </div>
-
-      <div class="cmts">
-        <p class="all">View all 312 comments</p>
-        <p><b>pisistratus.of.pylos</b> best road trip ever. the king's OWN steak?? we ate 🍖</p>
-        <p><b>menelaus.atreides</b> Seven years in Egypt taught me: always sacrifice before you sail 😤</p>
-        <p><b>antinous</b> safe travels bro 🙂 see you at sea</p>
-        <p><b>telemachus.on.tour</b> @antinous why does this feel like a threat</p>
-      </div>
-      <div class="time">3,200 YEARS AGO · SEE TRANSLATION</div>
-    </article>
-
-    <aside class="side">
-      <section class="panel">
-        <h2>The real summary</h2>
-        <p class="sum">In Sparta, Menelaus and Helen welcome Telemachus and share stories of Odysseus's cunning at Troy. Menelaus recounts wrestling shape-shifting Proteus, who revealed Odysseus is alive but stranded. Meanwhile, the suitors plot to ambush Telemachus.</p>
-        <p class="wc">34 words, written from the MythWeb summary</p>
-      </section>
-
-      <section class="panel">
-        <h2>Fact check: it's all in Book 4</h2>
-        <ul>
-          <li><span><b>Hospitality first.</b> Menelaus feeds the strangers before asking their names, even during a double wedding.</span></li>
-          <li><span><b>Helen recognizes Telemachus</b> because he looks just like his father.</span></li>
-          <li><span><b>Odysseus the trickster:</b> he beat himself up and dressed as a beggar to sneak into Troy; Helen saw through it and helped him.</span></li>
-          <li><span><b>The Trojan Horse:</b> Helen imitated the wives' voices, and Odysseus kept the men from answering.</span></li>
-          <li><span><b>Proteus</b>, the Old Man of the Sea, shape-shifts until he gives up, then reveals that Zeus is angry because Menelaus skipped a sacrifice.</span></li>
-          <li><span><b>Ajax</b> brags that he beat the gods, so Poseidon knocks him into the sea.</span></li>
-          <li><span><b>Odysseus lives</b>, marooned without a crew.</span></li>
-          <li><span><b>Antinous and the suitors</b> plan to ambush Telemachus on his way home.</span></li>
-        </ul>
-      </section>
-
-      <section class="panel">
-        <h2>Who's tagged</h2>
-        <div class="cast">
-          <div><b>Telemachus</b>Odysseus's son, on a road trip for news</div>
-          <div><b>Pisistratus</b>Nestor's son, his travel buddy</div>
-          <div><b>Menelaus</b>King of Sparta, Agamemnon's brother</div>
-          <div><b>Helen</b>Queen of Sparta, back home after Troy</div>
-          <div><b>Proteus</b>Shape-shifting, all-knowing sea god</div>
-          <div><b>Antinous</b>Lead suitor, planning the ambush</div>
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2>Quote of the book</h2>
-        <p class="quote">“Do you think I'd have ever made it home from Troy if I'd been refused hospitality?”</p>
-        <p>Menelaus, to the servant who asked if the guests should be sent away</p>
-      </section>
-
-      <section class="panel credit">Made by <span></span> &amp; <span></span></section>
-    </aside>
+  <div class="status">
+    <span>9:41</span>
+    <span class="r" aria-hidden="true">
+      <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .8C5.2.8 2.7 1.9.8 3.7L2 5c1.6-1.5 3.7-2.4 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4.4c-1.8 0-3.4.7-4.6 1.8l1.2 1.3C5.5 6.7 6.7 6.2 8 6.2zm0 3.6L9.9 8A2.8 2.8 0 0 0 6.1 8z"/></svg>
+      <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#0c1014" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" opacity=".4"/></svg>
+    </span>
   </div>
-  <p class="foot">Image: AI-generated in the style of an ancient Greek red-figure vase. Summary source: MythWeb, Odyssey Book 4.</p>
-</div>
-<div class="key"></div>
+
+  <div class="top">
+    <div class="logo">Odyssegram <svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+    <div class="r">
+      <span class="dot"><svg class="i" viewBox="0 0 24 24"><path d="M12 20.3s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.1a4.4 4.4 0 0 1 8 2.6c0 5.7-8 10.6-8 10.6z"/></svg></span>
+      <span style="position:relative"><svg class="i" viewBox="0 0 24 24"><path d="M12 2.8a9.2 9.2 0 0 0-7.7 14.2L3 21l4.1-1.2A9.2 9.2 0 1 0 12 2.8z"/><path d="M7.5 13.6l3.2-3.4 2.4 2 3.4-3.6-3.2 3.4-2.4-2z" fill="#0c1014"/></svg><span class="badge">3</span></span>
+    </div>
+  </div>
+
+  <div class="stories" aria-hidden="true">
+    <div class="story"><div class="ring you"><div class="face" style="background-size:700%;background-position:8% 36%"><span class="plus">+</span></div></div><span>Your story</span></div>
+    <div class="story"><div class="ring"><div class="face" style="background-size:800%;background-position:42% 20%"></div></div><span>menelaus.atreides</span></div>
+    <div class="story"><div class="ring"><div class="face" style="background-size:800%;background-position:54% 32%"></div></div><span>proteus.oldmanofthesea</span></div>
+    <div class="story"><div class="ring"><div class="face" style="background-size:600%;background-position:88% 22%"></div></div><span>the.actual.seals</span></div>
+    <div class="story"><div class="ring seen"><div class="face" style="background-size:800%;background-position:74% 44%"></div></div><span>pisistratus.of.pylos</span></div>
+  </div>
+
+  <article>
+    <div class="ph">
+      <div class="ring"><div class="face" style="background-size:700%;background-position:8% 36%"></div></div>
+      <div>
+        <div class="u">telemachus.on.tour <svg viewBox="0 0 24 24" aria-label="verified"><path fill="#0095f6" d="M12 1l2.6 2 3.3-.3 1 3.1 2.8 1.8-1 3.2 1 3.2-2.8 1.8-1 3.1-3.3-.3L12 23l-2.6-2-3.3.3-1-3.1-2.8-1.8 1-3.2-1-3.2 2.8-1.8 1-3.1 3.3.3z"/><path d="M7.5 12.2l3 3 6-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="sub">Palace of Menelaus, Sparta</div>
+      </div>
+      <svg class="i more" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4" fill="#0c1014"/><circle cx="12" cy="12" r="1.4" fill="#0c1014"/><circle cx="19" cy="12" r="1.4" fill="#0c1014"/></svg>
+    </div>
+
+    <div class="pic">
+      <img src="proteus-vase.jpg" alt="Red-figure vase painting: Menelaus and three men in sealskins wrestle Proteus as he turns into a lion, a snake, a boar, water and a tree, with seals on the rocks behind.">
+      <span class="tag" style="left:42%;top:30%">menelaus.atreides</span>
+      <span class="tag" style="left:57%;top:46%">proteus.oldmanofthesea</span>
+      <span class="tag" style="left:82%;top:31%">the.actual.seals</span>
+      <span class="tag" style="left:79%;top:74%">sealskin.squad</span>
+      <span class="tagicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg></span>
+    </div>
+
+    <div class="acts">
+      <svg class="i liked" viewBox="0 0 24 24"><path d="M12 20.3s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.1a4.4 4.4 0 0 1 8 2.6c0 5.7-8 10.6-8 10.6z"/></svg><b>1,186</b>
+      <svg class="i" viewBox="0 0 24 24"><path d="M20.7 12a8.7 8.7 0 0 1-12.9 7.6L3.3 21l1.4-4.4A8.7 8.7 0 1 1 20.7 12z"/></svg><b>312</b>
+      <svg class="i" viewBox="0 0 24 24"><path d="M17 3l3 3-3 3"/><path d="M4 11V9a3 3 0 0 1 3-3h13"/><path d="M7 21l-3-3 3-3"/><path d="M20 13v2a3 3 0 0 1-3 3H4"/></svg><b>48</b>
+      <svg class="i" viewBox="0 0 24 24"><path d="M21.5 3 2.8 10.2l7.3 3.1 3.1 7.3z"/><path d="M10.1 13.3 21.5 3"/></svg><b>97</b>
+      <svg class="i save" viewBox="0 0 24 24"><path d="M19.5 21 12 15.3 4.5 21V3h15z"/></svg>
+    </div>
+
+    <div class="likes">
+      <span class="stack" aria-hidden="true"><span class="face" style="background-size:800%;background-position:42% 20%"></span><span class="face" style="background-size:600%;background-position:88% 22%"></span><span class="face" style="background-size:800%;background-position:74% 44%"></span></span>
+      <span style="margin-left:6px">Liked by <span class="b">helen.of.sparta</span> and <span class="b">others</span></span>
+    </div>
+
+    <div class="cap">
+      <p><span class="b">telemachus.on.tour</span> Pulled up to Sparta in the middle of a double wedding and King Menelaus said hospitality is NOT optional, then served us the king's own cut of beef 🍖 Helen clocked me in 0.2 seconds: “you're literally Odysseus 2.0.” Storytime hit different. Dad snuck into Troy in beggar cosplay 🥷 and inside the Trojan Horse he had to keep the whole squad quiet while Helen did impressions of their wives' voices 💀</p>
+      <p>Then Menelaus told how he had to SEAL the deal 🦭 Stuck on an island off Egypt, he hid in stinky sealskins and put Proteus in a headlock while he went lion → snake → boar → fountain → tree. Bro was going through a phase. The tea ☕ Ajax flexed that he beat the gods and Poseidon's trident ratio'd him into the sea 🔱 and MY DAD IS ALIVE, just marooned with no crew 🏝️</p>
+      <p>Meanwhile the suitors back home are plotting to ambush my ship on the way back… the haters are tracking my location fr 😤</p>
+      <p><a>#Book4</a> <a>#SealTheDeal</a> <a>#ProteusWasGoingThroughAPhase</a> <a>#DadIsAlive</a> <a>#SpartaCular</a></p>
+      <p>📸 made by ______________ &amp; ______________</p>
+    </div>
+
+    <div class="allc">View all 312 comments</div>
+    <div class="cmt"><p><span class="b">pisistratus.of.pylos</span> best road trip ever. the king's OWN steak?? we ate 🍖</p><svg class="i" viewBox="0 0 24 24"><path d="M12 20.3s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.1a4.4 4.4 0 0 1 8 2.6c0 5.7-8 10.6-8 10.6z"/></svg></div>
+    <div class="cmt"><p><span class="b">menelaus.atreides</span> seven years stuck in Egypt taught me one thing: ALWAYS sacrifice before you sail 😤</p><svg class="i" viewBox="0 0 24 24"><path d="M12 20.3s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.1a4.4 4.4 0 0 1 8 2.6c0 5.7-8 10.6-8 10.6z"/></svg></div>
+    <div class="cmt"><p><span class="b">antinous</span> safe travels bro 🙂 see you at sea</p><svg class="i" viewBox="0 0 24 24"><path d="M12 20.3s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.1a4.4 4.4 0 0 1 8 2.6c0 5.7-8 10.6-8 10.6z"/></svg></div>
+    <div class="cmt"><p><span class="b">telemachus.on.tour</span> <a>@antinous</a> why does this feel like a threat</p><svg class="i" viewBox="0 0 24 24"><path d="M12 20.3s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.1a4.4 4.4 0 0 1 8 2.6c0 5.7-8 10.6-8 10.6z"/></svg></div>
+
+    <div class="add" aria-hidden="true"><span class="face" style="background-size:700%;background-position:8% 36%"></span>Add a comment…<span class="em">❤️ 🙌 🔥</span></div>
+    <div class="when">3,200 years ago · <b>See translation</b></div>
+  </article>
+
+  <nav class="tabs" aria-hidden="true">
+    <svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6.5H9V21H3z" fill="#0c1014"/></svg>
+    <svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.5 15.5 21 21"/></svg>
+    <svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>
+    <svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M9 3l3 5.5M14.5 3l3 5.5"/><path d="M10.2 11.8v5.4l4.6-2.7z" fill="#0c1014"/></svg>
+    <span class="me"><span class="face" style="display:block;background-size:700%;background-position:8% 36%"></span></span>
+  </nav>
+  <div class="home-ind"><i></i></div>
+</main>
 </body>
 </html>
